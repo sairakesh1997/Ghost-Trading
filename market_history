@@ -1,0 +1,41 @@
+import requests
+import pandas as pd
+from datetime import datetime
+
+headers = {
+    "User-Agent": "Mozilla/5.0"
+}
+
+session = requests.Session()
+
+session.get(
+    "https://www.nseindia.com",
+    headers=headers
+)
+
+response = session.get(
+    "https://www.nseindia.com/api/marketStatus",
+    headers=headers
+)
+
+data = response.json()
+
+market = data["marketState"][0]
+
+row = {
+    "Date": datetime.now(),
+    "Nifty": market["last"],
+    "Change": market["percentChange"],
+    "Status": market["marketStatus"]
+}
+
+df = pd.DataFrame([row])
+
+df.to_csv(
+    "market_history.csv",
+    mode="a",
+    header=False,
+    index=False
+)
+
+print("✅ Market Data Saved")

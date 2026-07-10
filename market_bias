@@ -1,0 +1,46 @@
+import requests
+
+headers = {
+    "User-Agent": "Mozilla/5.0"
+}
+
+session = requests.Session()
+
+session.get(
+    "https://www.nseindia.com",
+    headers=headers
+)
+
+response = session.get(
+    "https://www.nseindia.com/api/marketStatus",
+    headers=headers
+)
+
+data = response.json()
+
+market = data["marketState"][0]
+
+change = market["percentChange"]
+
+print("="*60)
+print("🚀 GHOST MARKET BIAS")
+print("="*60)
+
+print()
+
+print("NIFTY :", market["last"])
+print("CHANGE :", change, "%")
+
+print()
+
+if change > 1:
+    print("🟢 MARKET BIAS : STRONGLY BULLISH")
+
+elif change > 0:
+    print("🟢 MARKET BIAS : BULLISH")
+
+elif change < -1:
+    print("🔴 MARKET BIAS : STRONGLY BEARISH")
+
+else:
+    print("🔴 MARKET BIAS : BEARISH")

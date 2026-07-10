@@ -1,0 +1,36 @@
+import pandas as pd
+import requests
+
+url = "https://www.nseindia.com/api/corporates-announcements-mfdebtcompany"
+
+headers = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json"
+}
+
+session = requests.Session()
+
+session.get(
+    "https://www.nseindia.com",
+    headers=headers
+)
+
+response = session.get(
+    url,
+    headers=headers
+)
+
+data = response.json()
+
+df = pd.DataFrame(
+    data,
+    columns=["Company"]
+)
+
+df.to_csv(
+    "corporate_companies.csv",
+    index=False
+)
+
+print("✅ CSV Saved")
+print("Rows :", len(df))
